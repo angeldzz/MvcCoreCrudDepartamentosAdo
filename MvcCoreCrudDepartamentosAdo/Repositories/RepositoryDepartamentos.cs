@@ -33,6 +33,7 @@ namespace MvcCoreCrudDepartamentosAdo.Repositories
                 };
                 departamentos.Add(dept);
             }
+            await this.reader.CloseAsync();
             await this.cn.CloseAsync();
             return departamentos;
         }
@@ -55,6 +56,8 @@ namespace MvcCoreCrudDepartamentosAdo.Repositories
                     Localidad = (string)this.reader["LOC"]
                 };
             }
+            this.com.Parameters.Clear();
+            await this.reader.CloseAsync();
             await this.cn.CloseAsync();
             return dept;
         }
@@ -69,6 +72,7 @@ namespace MvcCoreCrudDepartamentosAdo.Repositories
             this.com.Parameters.AddWithValue("@LOC", departamento.Localidad);
             await this.cn.OpenAsync();
             int registro = await this.com.ExecuteNonQueryAsync();
+            this.com.Parameters.Clear();
             await this.cn.CloseAsync();
             return registro;
         }
@@ -83,6 +87,7 @@ namespace MvcCoreCrudDepartamentosAdo.Repositories
             this.com.Parameters.AddWithValue("@LOC", departamento.Localidad);
             await this.cn.OpenAsync();
             int registro = await this.com.ExecuteNonQueryAsync();
+            this.com.Parameters.Clear();
             await this.cn.CloseAsync();
             return registro;
         }
@@ -96,6 +101,7 @@ namespace MvcCoreCrudDepartamentosAdo.Repositories
             await this.cn.OpenAsync();
             int registro = await this.com.ExecuteNonQueryAsync();
             await this.cn.CloseAsync();
+            this.com.Parameters.Clear();
             return registro;
         }
     }
